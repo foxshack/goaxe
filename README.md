@@ -11,6 +11,10 @@ go build -o axe-scanner ./cmd/scanner
 
 Chromium is required only at runtime. Rod locates an existing browser or downloads one to the local user cache on first run.
 
+GitHub Actions also produces downloadable artifacts for Linux x64, macOS Apple
+Silicon, and Windows x64. After extracting a Linux or macOS artifact, run
+`chmod +x axe-scanner` to restore executable permissions.
+
 ## Run
 
 ```sh

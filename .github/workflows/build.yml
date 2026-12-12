@@ -7,15 +7,33 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-latest
+            arch: amd64
+            binary: axe-scanner
+            artifact: axe-scanner-linux
+          - runner: macos-14
+            arch: arm64
+            binary: axe-scanner
+            artifact: axe-scanner-macos-arm64
+          - runner: windows-latest
+            arch: amd64
+            binary: axe-scanner.exe
+            artifact: axe-scanner-windows-amd64
+    runs-on: ${{ matrix.runner }}
+    env:
+      GOARCH: ${{ matrix.arch }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with:
           go-version-file: go.mod
       - run: go test ./...
-      - run: go build -o axe-scanner ./cmd/scanner
+      - run: go build -o ${{ matrix.binary }} ./cmd/scanner
       - uses: actions/upload-artifact@v4
         with:
-          name: axe-scanner-linux
-          path: axe-scanner
+          name: ${{ matrix.artifact }}
+          path: ${{ matrix.binary }}
