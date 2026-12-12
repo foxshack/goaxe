@@ -15,7 +15,7 @@ jobs:
             arch: amd64
             binary: axe-scanner
             artifact: axe-scanner-linux
-          - runner: macos-14
+          - runner: macos-15
             arch: arm64
             binary: axe-scanner
             artifact: axe-scanner-macos-arm64
