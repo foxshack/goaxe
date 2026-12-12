@@ -35,6 +35,7 @@ type ScanReport struct {
 	Title      string         `json:"title,omitempty"`
 }
 
+// SetDuration records the elapsed time since start in milliseconds.
 func (r *ScanReport) SetDuration(start time.Time) {
 	r.DurationMS = time.Since(start).Milliseconds()
 }

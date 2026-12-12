@@ -7,9 +7,9 @@ import (
 	"sync"
 	"time"
 
+	"github.com/foxshack/goaxe/internal/assets"
 	"github.com/go-rod/rod"
 	"github.com/go-rod/rod/lib/proto"
-	"github.com/foxshack/goaxe/internal/assets"
 )
 
 type Scanner struct {
@@ -18,6 +18,8 @@ type Scanner struct {
 	blockAssets bool
 }
 
+// New launches and connects to Chromium for scans using the given per-page
+// timeout. If blockAssets is true, scans block images, fonts, and media.
 func New(ctx context.Context, timeout time.Duration, blockAssets bool) (*Scanner, error) {
 	u, err := LaunchChromium(ctx)
 	if err != nil {
@@ -36,10 +38,13 @@ func New(ctx context.Context, timeout time.Duration, blockAssets bool) (*Scanner
 	}, nil
 }
 
+// Close closes the scanner's browser.
 func (s *Scanner) Close() error {
 	return s.browser.Close()
 }
 
+// Scan audits rawURL in an isolated browser context and returns its report.
+// Scan failures are recorded in the report rather than returned as errors.
 func (s *Scanner) Scan(ctx context.Context, rawURL string) ScanReport {
 	start := time.Now()
 	report := ScanReport{URL: rawURL, Success: false}

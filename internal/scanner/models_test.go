@@ -6,6 +6,8 @@ import (
 	"testing"
 )
 
+// TestRuleTagsPreservedInReport checks that violation and incomplete rule tags
+// survive decoding axe-core results and encoding the scan report.
 func TestRuleTagsPreservedInReport(t *testing.T) {
 	input := `{"violations":[{"id":"image-alt","tags":["cat.text-alternatives","wcag2a","wcag111"]}],"incomplete":[{"id":"region","tags":["cat.semantics","best-practice"]}]}`
 	var result AxeResult

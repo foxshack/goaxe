@@ -16,6 +16,7 @@ import (
 	"github.com/foxshack/goaxe/internal/scanner"
 )
 
+// main parses CLI options, scans the requested URLs, and writes the JSON report.
 func main() {
 	workers := flag.Int("workers", 6, "number of concurrent page scans")
 	timeout := flag.Duration("timeout", 30*time.Second, "maximum duration for each page scan")
@@ -51,6 +52,9 @@ func main() {
 	}
 }
 
+// readURLs collects URLs from the input file followed by the command-line
+// arguments, trimming whitespace and removing duplicates. Values without a
+// scheme separator are prefixed with https://; URLs are not otherwise validated.
 func readURLs(inputPath string, args []string) ([]string, error) {
 	seen := make(map[string]struct{})
 	var urls []string
@@ -92,6 +96,7 @@ func readURLs(inputPath string, args []string) ([]string, error) {
 	return urls, nil
 }
 
+// writeReports writes indented JSON to outputPath, or to stdout if it is empty.
 func writeReports(outputPath string, reports []scanner.ScanReport) error {
 	data, err := json.MarshalIndent(reports, "", "  ")
 	if err != nil {

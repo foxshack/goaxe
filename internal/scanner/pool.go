@@ -5,6 +5,9 @@ import (
 	"sync"
 )
 
+// RunPool scans URLs concurrently and returns reports in input order. It uses
+// at least one worker and marks URLs not dispatched before cancellation as
+// cancelled.
 func RunPool(ctx context.Context, scanner *Scanner, urls []string, workers int) []ScanReport {
 	if workers < 1 {
 		workers = 1
